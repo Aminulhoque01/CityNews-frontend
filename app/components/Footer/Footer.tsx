@@ -74,7 +74,7 @@ export default function Footer() {
 
           {/* MORE CATEGORIES */}
           <div className="lg:col-span-1 space-y-10 pt-7">
-            <ul className="space-y-2 text-sm text-gray-700">
+            <ul className=" text-sm text-gray-700">
               {["Opinion", "Politics", "Sports", "Travel", "World"].map(
                 (item) => (
                   <li key={item} className="hover:text-red-600 cursor-pointer">
