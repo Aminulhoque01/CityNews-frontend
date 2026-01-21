@@ -57,7 +57,7 @@ export default function NewsSection() {
           {/* TOP MINI POSTS */}
           <div className="grid grid-cols-3 gap-3">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="border p-2">
+              <div key={i} className=" ">
                 <div className="relative h-16 w-full">
                   <Image src="/mini.jpg" alt="" fill className="object-cover" />
                 </div>
@@ -69,7 +69,7 @@ export default function NewsSection() {
           </div>
 
           {/* FEATURED POST */}
-          <article className="border p-3">
+          <article className="">
             <div className="relative h-[300px] md:h-[380px]">
               <Image src="/featured.jpg" alt="" fill className="object-cover" />
             </div>
@@ -113,7 +113,7 @@ export default function NewsSection() {
         {/* RIGHT COLUMN */}
         <aside className="lg:col-span-3 space-y-6">
 
-          <div className="border p-2">
+          <div className=" ">
             <div className="relative h-44">
               <Image src="/side1.jpg" alt="" fill className="object-cover" />
             </div>
@@ -125,7 +125,7 @@ export default function NewsSection() {
             </p>
           </div>
 
-          <div className="border p-2">
+          <div className=" ">
             <div className="relative h-44">
               <Image src="/side2.jpg" alt="" fill className="object-cover" />
             </div>
