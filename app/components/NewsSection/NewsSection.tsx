@@ -1,145 +1,236 @@
-import Image from "next/image";
+/* eslint-disable react/no-unescaped-entities */
  
 
 
-export default function NewsSection() {
+import Image from "next/image";
+import Link from "next/link";
+import sidle1 from "../../asstes/side/side1.jpg"
+import middile from "../../asstes/middle/middile1.jpg";
+import right1 from "../../asstes/right/right1.jpg"
+import right2 from "../../asstes/right/right2.jpg"
+
+export default function TravelCategoryPage() {
+  
+  const newsItems = [
+    {
+      number: '02',
+      title: 'The Sacred Balinese "Fire Horse" Dance: Sanghyang Jaran Dance',
+      shares: '1100 SHARES',
+    },
+    {
+      number: '03',
+      title: 'Grab tackles Jakarta\'s odd-even license plate policy with special license plate algorithm',
+      shares: '954 SHARES',
+    },
+    {
+      number: '04',
+      title: 'A Digital Media Startup Growing Up With Millennial Women',
+      shares: '911 SHARES',
+    },
+    {
+      number: '05',
+      title: 'Presidential Train Now Available For Jakartans Traveling To Bandung',
+      shares: '877 SHARES',
+    },
+  ];
+
   return (
-    <section className="max-w-[1240px] mx-auto bg-white border border-gray-200">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-4">
+   <div className="bg-gray-100">
+     <main className=" mx-auto px-4 py-10">
+      <div className="grid grid-cols-12 gap-8">
 
-        {/* LEFT COLUMN */}
-        <aside className="lg:col-span-3 space-y-6">
+        {/* ================= LEFT SIDEBAR ================= */}
+        <aside className="col-span-12 lg:col-span-3 space-y-6 shadow-2xl p-3  ">
+          <h3 className="font-bold border-b pb-2">Don't Miss It</h3>
 
-          {/* THE LATEST */}
-          <div>
-            <h3 className="text-sm font-bold uppercase border-b pb-2 mb-4">
-              The Latest
-            </h3>
-
-            <ul className="space-y-4">
-              {[
-                "Unconventional Workouts That Torch Fat And Sculpt Muscle",
-                "Millions of Indigenous People May Lose Voting Rights: Alaskan",
-                "Criminal Duo Putri, It's Track Cycling Athlete for Asian Games",
-                "President Jokowi 'Asked' Modi Refuses to Sign MOU Law",
-                "Garuda operator targets plans for Jakarta–Palembang route",
-              ].map((title, i) => (
-                <li key={i} className="flex gap-3 text-sm leading-snug">
-                  <div className="relative w-16 h-14 shrink-0">
-                    <Image src="/thumb.jpg" alt="" fill className="object-cover" />
-                  </div>
-                  <p className="hover:text-red-600 cursor-pointer">
-                    {title}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* OPINION */}
-          <div>
-            <h3 className="text-sm font-bold uppercase border-b pb-2 mb-4">
-              Opinion
-            </h3>
-            <ul className="space-y-3 text-sm text-gray-700">
-              <li>Tour showcases shared history of Indonesia and Singapore</li>
-              <li>Finland Has an Education System The Other Country Should Learn</li>
-              <li>Women in Politics: Equality System for Future in Regional Elections</li>
-              <li>China’s Fengpeng and Road for Vietnam Development</li>
-            </ul>
-          </div>
-
-        </aside>
-
-        {/* CENTER COLUMN */}
-        <main className="lg:col-span-6 space-y-6">
-
-          {/* TOP MINI POSTS */}
-          <div className="grid grid-cols-3 gap-3">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className=" ">
-                <div className="relative h-16 w-full">
-                  <Image src="/mini.jpg" alt="" fill className="object-cover" />
-                </div>
-                <p className="text-xs mt-2 font-medium leading-snug">
-                  The Office Immigration Minister says visa issue is being sorted
-                </p>
+          {[1, 2,3].map((item) => (
+            <div key={item}>
+              <div className="relative w-full h-40 mb-2">
+                <Image
+                  src={sidle1}
+                  alt="Post"
+                  fill
+                  className="object-cover"
+                />
               </div>
-            ))}
-          </div>
 
-          {/* FEATURED POST */}
-          <article className="">
-            <div className="relative h-[300px] md:h-[380px]">
-              <Image src="/featured.jpg" alt="" fill className="object-cover" />
-            </div>
-
-            <div className="mt-4">
-              <span className="text-xs uppercase text-gray-500">
-                Politics
+              <span className="inline-block bg-red-600 text-white text-xs px-2 py-1 mb-2">
+                POLITICS
               </span>
 
-              <h2 className="text-xl md:text-2xl font-bold mt-2 leading-tight">
-                ‘Election was rigged’ says opposition, police confirm three dead
-              </h2>
+              <h4 className="font-semibold leading-snug">
+                Jokowi, Prabowo could buy more time in VP selection
+              </h4>
 
-              <p className="text-sm text-gray-600 mt-3">
-                When we get off the plane the clench is going on and when we escape
-                like the squirrels.
+              <p className="text-xs text-gray-500 mt-1">
+                August 10, 2018
               </p>
-
-              <button className="mt-4 border px-4 py-2 text-xs uppercase hover:bg-black hover:text-white transition">
-                Read More
-              </button>
             </div>
-          </article>
+          ))}
+        </aside>
 
-          {/* BOTTOM GRID */}
-          <div className="grid grid-cols-2 gap-4">
-            {[1, 2].map((i) => (
-              <div key={i}>
-                <div className="relative h-36">
-                  <Image src="/bottom.jpg" alt="" fill className="object-cover" />
-                </div>
-                <p className="text-sm font-medium mt-2">
-                  International community urges calm amid rising tensions
+        {/* ================= MAIN CONTENT ================= */}
+        <section className="col-span-12 lg:col-span-6 shadow-2xl p-3">
+
+          {/* Breadcrumb */}
+          <p className="text-sm text-gray-500 mb-2">
+            <Link href="/" className="hover:underline">Home</Link> ›
+            <span className="mx-1">Category</span> ›
+            <span className="text-black">Travel</span>
+          </p>
+
+          {/* Title */}
+          <h1 className="text-4xl font-bold mb-2">Travel</h1>
+          <p className="text-gray-500 mb-8">
+            You can add some category description here.
+          </p>
+
+          {/* Post Item */}
+          {[1, 2,3,4,5,6,7].map((item) => (
+            <div key={item} className="flex gap-4 mb-8">
+              <div className="relative w-56 h-36 flex-shrink-0">
+                <Image
+                  src={middile}
+                  alt="Post"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+
+              <div>
+                <h2 className="text-xl font-bold leading-snug hover:underline cursor-pointer">
+                  Indonesia’s Largest Fleet Of Taxis Teams Up To Beat Ride-hailing Apps
+                </h2>
+
+                <p className="text-sm text-gray-500 mt-1">
+                  by <span className="font-medium">JOHN DOE</span> • August 8, 2018 • 0
                 </p>
+
+                <p className="text-gray-600 mt-2 text-sm line-clamp-2">
+                  When we get out of the glass bottle of our ego and when we escape
+                  like the squirrels in the...
+                </p>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        {/* ================= RIGHT SIDEBAR ================= */}
+        <aside className="col-span-12 lg:col-span-3 space-y-6">
+          <div className="border p-6">
+            <h3 className="font-bold mb-2">
+              Sign Up For Our Newsletter
+            </h3>
+
+            <p className="text-sm text-gray-500 mb-4">
+              Subscribe to our mailing list to receive daily updates directly
+              into your inbox!
+            </p>
+
+            <input
+              type="email"
+              placeholder="Your email address"
+              className="w-full border px-3 py-2 mb-3 text-sm"
+            />
+
+            <button className="w-full bg-black text-white py-2 text-sm font-semibold">
+              SIGN UP
+            </button>
+          </div>
+
+          <div className="relative w-full max-w-md h-[420px]  rounded-md">
+          {/* Background Image */}
+            <Image
+              src={right1}
+              alt="Banner Ad"
+               
+              className="object-cover"
+               
+            />
+
+            
+            
+
+             
+          </div>
+
+
+          <div className="min-h-screen bg-gray-100 p-2 shadow-2xl">
+ 
+            <div className="mb-6 border-b">
+              <h1 className="text-2xl font-bold text-gray-800 mb-1">Popular News</h1>
+            
+            </div>
+
+     
+            <div className="space-y-4 max-w-md mx-auto">  
+
+              {/* First News Card */}
+              <div className="bg-white rounded-lg shadow-md overflow-hidden ">
+                {/* Image Section */}
+                <div className="relative w-full h-32 flex-shrink-0">
+                  <Image
+                    src={right2} // Replace with actual image URL
+                    alt="Election protest"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+
+                {/* Text Section */}
+                <div className=" ">
+                  <div>
+                    <h2 className="text-sm font-semibold text-gray-900 leading-tight">
+                      ‘Election was rigged’ says opposition, police confirm
+                    </h2>
+                  </div>
+                  <div className="flex justify-between items-center mt-2">
+                    <span className="text-xs text-gray-500 bg-gray-200 px-2 py-1 rounded">01</span>
+                    <div className="flex items-center text-xs text-gray-500">
+                      <span>1563 shares</span>
+                      <svg className="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M7 8a4 4 0 110-8 4 4 0 010 8zM14 8a4 4 0 110-8 4 4 0 010 8zM7 12a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+             
+          <h1 className="text-2xl font-bold text-gray-900 mb-6">Trending Stories</h1>
+          <div className="space-y-4">
+            {newsItems.map((item, index) => (
+              <div
+                key={index}
+                className=" rounded-lg   p-3  "
+              >
+                <div className="flex items-start space-x-2">
+                  <div className="flex-shrink-0">
+                    <span className="inline-block w-8 h-8 bg-gray-500 text-white text-sm font-bold rounded-full flex items-center justify-center">
+                      {item.number}
+                    </span>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-lg font-semibold text-gray-900 leading-tight mb-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-gray-500 font-medium">
+                      {item.shares}
+                    </p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
+        </div>
+                
 
-        </main>
-
-        {/* RIGHT COLUMN */}
-        <aside className="lg:col-span-3 space-y-6">
-
-          <div className=" ">
-            <div className="relative h-44">
-              <Image src="/side1.jpg" alt="" fill className="object-cover" />
-            </div>
-            <h4 className="text-sm font-bold mt-3">
-              Democratic Party politician calls Prabowo ‘cardboard general’
-            </h4>
-            <p className="text-xs text-gray-600 mt-1">
-              Even the well-informed Pentagon has no control about the blind text.
-            </p>
+              
           </div>
-
-          <div className=" ">
-            <div className="relative h-44">
-              <Image src="/side2.jpg" alt="" fill className="object-cover" />
-            </div>
-            <h4 className="text-sm font-bold mt-3">
-              Google tracks location data even when users turn service off
-            </h4>
-            <p className="text-xs text-gray-600 mt-1">
-              Even the well-informed Pentagon has no control about the blind text.
-            </p>
-          </div>
-
         </aside>
 
       </div>
-    </section>
+    </main>
+   </div>
   );
 }
