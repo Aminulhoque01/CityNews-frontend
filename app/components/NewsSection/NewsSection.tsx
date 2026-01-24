@@ -7,32 +7,15 @@ import Link from "next/link";
 import sidle1 from "../../asstes/side/side1.jpg"
 import middile from "../../asstes/middle/middile1.jpg";
 import right1 from "../../asstes/right/right1.jpg"
-import right2 from "../../asstes/right/right2.jpg"
+
+import Categories from "../Categories/Categories";
+import BrowseByTag from "../BrowseByTag/BrowseByTag";
+import PopularNews from "../PopularNews/PopularNews";
+import Recommended from "../Recommended/Recommended";
 
 export default function TravelCategoryPage() {
   
-  const newsItems = [
-    {
-      number: '02',
-      title: 'The Sacred Balinese "Fire Horse" Dance: Sanghyang Jaran Dance',
-      shares: '1100 SHARES',
-    },
-    {
-      number: '03',
-      title: 'Grab tackles Jakarta\'s odd-even license plate policy with special license plate algorithm',
-      shares: '954 SHARES',
-    },
-    {
-      number: '04',
-      title: 'A Digital Media Startup Growing Up With Millennial Women',
-      shares: '911 SHARES',
-    },
-    {
-      number: '05',
-      title: 'Presidential Train Now Available For Jakartans Traveling To Bandung',
-      shares: '877 SHARES',
-    },
-  ];
+  
 
   return (
    <div className="bg-gray-100">
@@ -40,8 +23,9 @@ export default function TravelCategoryPage() {
       <div className="grid grid-cols-12 gap-8">
 
         {/* ================= LEFT SIDEBAR ================= */}
-        <aside className="col-span-12 lg:col-span-3 space-y-6 shadow-2xl p-3  ">
-          <h3 className="font-bold border-b pb-2">Don't Miss It</h3>
+        <aside className="col-span-12 lg:col-span-3 space-y-6   ">
+          <div className="shadow-2xl p-3">
+            <h3 className="font-bold border-b pb-2">Don't Miss It</h3>
 
           {[1, 2,3].map((item) => (
             <div key={item}>
@@ -67,6 +51,11 @@ export default function TravelCategoryPage() {
               </p>
             </div>
           ))}
+          </div>
+
+          <Categories/>
+
+          <BrowseByTag/>
         </aside>
 
         {/* ================= MAIN CONTENT ================= */}
@@ -86,7 +75,7 @@ export default function TravelCategoryPage() {
           </p>
 
           {/* Post Item */}
-          {[1, 2,3,4,5,6,7].map((item) => (
+          {[1, 2,3,4,5,6,7,8].map((item) => (
             <div key={item} className="flex gap-4 mb-8">
               <div className="relative w-56 h-36 flex-shrink-0">
                 <Image
@@ -138,7 +127,7 @@ export default function TravelCategoryPage() {
             </button>
           </div>
 
-          <div className="relative w-full max-w-md h-[420px]  rounded-md">
+          <div className="relative w-full max-w-md   rounded-md">
           {/* Background Image */}
             <Image
               src={right1}
@@ -155,78 +144,8 @@ export default function TravelCategoryPage() {
           </div>
 
 
-          <div className="min-h-screen bg-gray-100 p-2 shadow-2xl">
- 
-            <div className="mb-6 border-b">
-              <h1 className="text-2xl font-bold text-gray-800 mb-1">Popular News</h1>
-            
-            </div>
-
-     
-            <div className="space-y-4 max-w-md mx-auto">  
-
-              {/* First News Card */}
-              <div className="bg-white rounded-lg shadow-md overflow-hidden ">
-                {/* Image Section */}
-                <div className="relative w-full h-32 flex-shrink-0">
-                  <Image
-                    src={right2} // Replace with actual image URL
-                    alt="Election protest"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-
-                {/* Text Section */}
-                <div className=" ">
-                  <div>
-                    <h2 className="text-sm font-semibold text-gray-900 leading-tight">
-                      ‘Election was rigged’ says opposition, police confirm
-                    </h2>
-                  </div>
-                  <div className="flex justify-between items-center mt-2">
-                    <span className="text-xs text-gray-500 bg-gray-200 px-2 py-1 rounded">01</span>
-                    <div className="flex items-center text-xs text-gray-500">
-                      <span>1563 shares</span>
-                      <svg className="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M7 8a4 4 0 110-8 4 4 0 010 8zM14 8a4 4 0 110-8 4 4 0 010 8zM7 12a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-             
-          <h1 className="text-2xl font-bold text-gray-900 mb-6">Trending Stories</h1>
-          <div className="space-y-4">
-            {newsItems.map((item, index) => (
-              <div
-                key={index}
-                className=" rounded-lg   p-3  "
-              >
-                <div className="flex items-start space-x-2">
-                  <div className="flex-shrink-0">
-                    <span className="inline-block w-8 h-8 bg-gray-500 text-white text-sm font-bold rounded-full flex items-center justify-center">
-                      {item.number}
-                    </span>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="text-lg font-semibold text-gray-900 leading-tight mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-gray-500 font-medium">
-                      {item.shares}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-                
-
-              
-          </div>
+          <PopularNews/>
+          <Recommended/>
         </aside>
 
       </div>
