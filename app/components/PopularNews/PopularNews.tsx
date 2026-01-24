@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import Image from "next/image";
 import right2 from "../../asstes/right/right2.jpg"
 type NewsItem = {
   id: number;
   title: string;
   shares: string;
-  image?: string;
+  image?: any;
 };
 
 const news: NewsItem[] = [
